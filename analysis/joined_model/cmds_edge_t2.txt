@@ -1,0 +1,5 @@
+05_edge_stability.py t2 SRS 32 1000
+05_edge_stability.py t2 SCQ 32 1000
+05_edge_stability.py t2 FSIQ 32 1000
+05_edge_stability.py t2 ID 32 1000
+05_edge_stability.py t2 CNB 32 1000

@@ -1,0 +1,14 @@
+# Participant-level data never go in this repository
+*.rds
+*.csv
+*.tsv
+*.parquet
+*.xlsx
+data/
+results/
+desktop.ini
+__pycache__/
+*.pyc
+*.png
+*.pdf
+*.csv

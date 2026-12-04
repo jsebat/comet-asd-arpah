@@ -1,0 +1,93 @@
+{
+  "version": "v1",
+  "frozen": "2026-11-19",
+  "design": "every visit is an index visit; outcome = change in Z to the next visit; predictors measured at the visit",
+  "pass_rule": "R2(benchmark + BMI) > R2(benchmark) in new children, 95% bootstrap interval of the difference above 0; calibration slope 0.8-1.2",
+  "scoring": "head circumference: UK90 Z; BMI: WHO Z (< 5 y) and WHO 2007 Z (5-18 y); height: genomatrix Z; cleaning as in cnv-growth-bmi 00_helpers.R and 07_hc_trajectories.R",
+  "models": {
+    "Head circumference": {
+      "children": 193,
+      "intervals": 509,
+      "min_interval_y": 0.166666666666667,
+      "age_range": [0.166666666666667, 15],
+      "spline": {
+        "type": "splines::ns(age at visit)",
+        "knots": [0.75, 2.05555555555555],
+        "boundary_knots": [0.166666666666667, 15]
+      },
+      "reference_levels": {
+        "sex": "female",
+        "locus": "16p11.2 del"
+      },
+      "benchmark": {
+        "(Intercept)": -0.211716,
+        "Z0": -0.14919,
+        "dt": 0.067736,
+        "sexmale": 0.019287,
+        "locus16p11.2 dup": -0.323747,
+        "locus22q11.2 del": 0.006892,
+        "locus22q11.2 dup": -0.241611,
+        "a1": 0.315566,
+        "a2": 0.526594,
+        "a3": 0.438419
+      },
+      "benchmark_plus_bmi": {
+        "(Intercept)": -0.141153,
+        "Z0": -0.17543,
+        "dt": 0.070048,
+        "sexmale": 0.016809,
+        "locus16p11.2 dup": -0.333015,
+        "locus22q11.2 del": 0.051054,
+        "locus22q11.2 dup": -0.240208,
+        "a1": 0.139876,
+        "a2": 0.272736,
+        "a3": 0.333729,
+        "B0": 0.087323
+      },
+      "bmi_se": 0.02729,
+      "bmi_p": 0.00146
+    },
+    "Height": {
+      "children": 248,
+      "intervals": 422,
+      "min_interval_y": 0.5,
+      "age_range": [2, 17.25],
+      "spline": {
+        "type": "splines::ns(age at visit)",
+        "knots": [8, 11],
+        "boundary_knots": [2, 17.25]
+      },
+      "reference_levels": {
+        "sex": "female",
+        "locus": "16p11.2 del"
+      },
+      "benchmark": {
+        "(Intercept)": 0.375046,
+        "Z0": -0.187382,
+        "dt": 0.000918,
+        "sexmale": 0.093619,
+        "locus16p11.2 dup": -0.028996,
+        "locus22q11.2 del": 0.043677,
+        "locus22q11.2 dup": 0.185858,
+        "a1": -0.265634,
+        "a2": -1.011803,
+        "a3": -0.353807
+      },
+      "benchmark_plus_bmi": {
+        "(Intercept)": 0.390447,
+        "Z0": -0.19325,
+        "dt": -0.003765,
+        "sexmale": 0.091642,
+        "locus16p11.2 dup": -0.003589,
+        "locus22q11.2 del": 0.067208,
+        "locus22q11.2 dup": 0.222004,
+        "a1": -0.295038,
+        "a2": -1.08954,
+        "a3": -0.388877,
+        "B0": 0.029041
+      },
+      "bmi_se": 0.024932,
+      "bmi_p": 0.245
+    }
+  }
+}

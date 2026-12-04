@@ -1,0 +1,5 @@
+03_power_sim.py t2 SRS primary carriers 32 500
+03_power_sim.py t2 CNB primary carriers 32 500
+03_power_sim.py t2 SCQ primary carriers 32 500
+03_power_sim.py t2 FSIQ primary carriers 32 500
+03_power_sim.py t2 ID primary carriers 32 500
